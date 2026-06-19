@@ -1,0 +1,39 @@
+{
+  "TestData": {
+    "ValidUser": {
+      "Username": "standard_user",
+      "Password": "secret_sauce"
+    },
+    "LockedOutUser": {
+      "Username": "locked_out_user",
+      "Password": "secret_sauce"
+    },
+    "InvalidUser": {
+      "Username": "wrong_user",
+      "Password": "wrong_password"
+    },
+    "EmptyUsername": {
+      "Username": "",
+      "Password": "secret_sauce"
+    },
+    "EmptyPassword": {
+      "Username": "standard_user",
+      "Password": ""
+    },
+    "ErrorMessages": {
+      "InvalidCredentials": "Epic sadface: Username and password do not match any user in this service",
+      "LockedOut": "Epic sadface: Sorry, this user has been locked out.",
+      "EmptyUsername": "Epic sadface: Username is required",
+      "EmptyPassword": "Epic sadface: Password is required"
+    },
+    "CheckoutUser": {
+      "FirstName": "John",
+      "LastName": "Doe",
+      "PostalCode": "12345"
+    },
+    "Products": {
+      "FirstProduct": "Sauce Labs Backpack",
+      "SecondProduct": "Sauce Labs Bike Light"
+    }
+  }
+}

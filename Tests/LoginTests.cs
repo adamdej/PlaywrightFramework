@@ -37,4 +37,30 @@ public class LoginTests : BaseTest
             await inventoryPage.ProductCountAsync(),
             Is.GreaterThan(0));
     }
+
+    [Test]
+    [AllureFeature("Authentication")]
+    [AllureStory("Invalid Username")]
+    public async Task InvalidUsername()
+    {
+        var loginPage = new LoginPage(Page);
+        var errorElement = Page.Locator("[data-test='error']");
+        var inventoryPage = new InventoryPage(Page);
+
+        await loginPage.OpenAsync(Settings.BaseUrl);
+
+        await loginPage.LoginAsync(
+            TestDataManager.Data.InvalidUser.Username,
+            TestDataManager.Data.ValidUser.Password);
+
+        Assert.That(
+            await inventoryPage.IsLoadedAsync(),
+            Is.False);
+
+        Assert.That(
+            await errorElement.TextContentAsync(),
+            Is.EqualTo("Epic sadface: Username and password do not match any user in this service"));
+
+    }
+
 }
