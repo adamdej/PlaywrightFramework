@@ -59,7 +59,7 @@ public class LoginTests : BaseTest
 
         Assert.That(
             await errorElement.TextContentAsync(),
-            Is.EqualTo("Epic sadface: Username and password do not match any user in this service"));
+            Is.EqualTo("Epic sadface: Username and password do not match any user in this servic"));
 
     }
 

@@ -61,6 +61,17 @@ public abstract class BaseTest
         finally
         {
             await Manager.DisposeAsync();
+
+            // Attach video to Allure after context closes
+            if (failed && Settings.RecordVideo)
+            {
+                var videoPath = await Page.Video!.PathAsync();
+                if (File.Exists(videoPath))
+                {
+                    AllureApi.AddAttachment("Failure video", "video/webm", videoPath);
+                }
+            }
+
             ExtentReportManager.Flush();
         }
     }
