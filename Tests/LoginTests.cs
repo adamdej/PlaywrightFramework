@@ -117,7 +117,7 @@ public class LoginTests : BaseTest
 
     [Test]
     [AllureFeature("Authentication")]
-    [AllureStory("Empty Username")]]
+    [AllureStory("Empty Username")]
 
     public async Task EmptyUsername()
     {
